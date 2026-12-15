@@ -195,5 +195,37 @@
     "title": "Hidden status bar item comes back after reloading the window",
     "labels": [],
     "body": "Steps:\n1. Click the Note Stats item in the status bar (or run **Note Stats: Toggle Status Bar Item**) to hide it.\n2. Run **Developer: Reload Window**, or close and reopen VS Code.\n\nExpected: the item stays hidden, I turned it off.\nActual: it is back after every reload and I have to hide it again each time.\n\nNote Stats 0.2.0, VS Code 1.105 on Linux."
+  },
+  {
+    "title": "Note Stats item flickers on a second monitor with 150% scaling",
+    "labels": [
+      "bug",
+      "status-bar"
+    ],
+    "body": "Steps:\n1. Windows 11 laptop (100% scaling) with an external 4K monitor set to 150%.\n2. Move the VS Code window to the external monitor.\n3. Open a Markdown file and type.\n\nExpected: the Note Stats item updates quietly.\nActual: the whole item flickers on every keystroke, as if it is removed and added again. On the laptop screen it does not flicker.\n\nNote Stats 0.2.0, VS Code 1.105, Windows 11 23H2, Intel Iris Xe graphics."
+  },
+  {
+    "title": "Count stays at 0 for files opened from a WSL path until I switch tabs",
+    "labels": [
+      "bug",
+      "status-bar"
+    ],
+    "body": "Steps:\n1. Windows 11 with WSL2 (Ubuntu 24.04), VS Code connected with the WSL extension.\n2. Open a Markdown note under `/home/me/notes` from the Explorer.\n\nExpected: the status bar shows the word count right away.\nActual: it shows `0 words` until I switch to another tab and back. It happens for about one file in three, more often right after the window connects.\n\nNote Stats 0.2.0, VS Code 1.105, WSL extension 0.99."
+  },
+  {
+    "title": "First Slugify after a cold start takes about ten seconds on a network home directory",
+    "labels": [
+      "bug",
+      "commands"
+    ],
+    "body": "Steps:\n1. Linux workstation whose home directory is an NFS mount.\n2. Start VS Code, open a Markdown file, select a heading.\n3. Run **Note Stats: Slugify Selection**.\n\nExpected: the selection is replaced at once.\nActual: the first run after starting VS Code hangs for about ten seconds, then works. Every later run is instant. On a machine with a local disk I do not see the delay.\n\nNote Stats 0.2.0, VS Code 1.105, Ubuntu 22.04, NFSv4 home."
+  },
+  {
+    "title": "showCharacters change from Settings Sync is not picked up on the second machine",
+    "labels": [
+      "bug",
+      "settings"
+    ],
+    "body": "Steps:\n1. Two machines signed in to Settings Sync, both with Note Stats installed and a Markdown file open.\n2. On machine A turn `noteStats.showCharacters` on.\n3. Wait until machine B has synced (the setting shows as on in its Settings editor).\n\nExpected: machine B shows the character count.\nActual: machine B keeps showing words only until I reload the window. Changing the setting by hand on machine B works at once.\n\nNote Stats 0.2.0, VS Code 1.105 on macOS 15 (A) and Windows 11 (B)."
   }
 ]
