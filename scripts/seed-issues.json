@@ -160,5 +160,25 @@
       "bug"
     ],
     "body": "Turned on the characters setting and the status bar still only shows words. Restarting fixed it. 0.1.0."
+  },
+  {
+    "title": "Insert Timestamp only inserts at the first cursor when several cursors are active",
+    "labels": [],
+    "body": "Steps:\n1. Open a Markdown note.\n2. Add three cursors on three different lines (Alt+Click).\n3. Run **Note Stats: Insert Timestamp**.\n\nExpected: a timestamp at each cursor, like typing does.\nActual: only one timestamp is inserted, at the primary cursor. The other cursors get nothing.\n\nNote Stats 0.2.0, VS Code 1.105 on macOS. Looks like the command only reads the active selection."
+  },
+  {
+    "title": "Character count is higher for the same text in a CRLF file than in an LF file",
+    "labels": [],
+    "body": "With `noteStats.showCharacters` on, the same note shows a different character count depending on its line endings.\n\nSteps:\n1. Create a note with 3 lines: `one`, `two`, `three` (LF line endings). The status bar shows 13 chars.\n2. Change the line endings to CRLF from the status bar.\n3. The count becomes 15 chars. The text did not change.\n\nExpected: line endings should not change the character count, or at least a line break should count as one character.\n\nNote Stats 0.2.0 on Windows 11."
+  },
+  {
+    "title": "Setting to show the word count on the right side of the status bar",
+    "labels": [],
+    "body": "The Note Stats item always sits on the left of the status bar, next to the branch name, where it moves around as other items come and go.\n\nI'd like a setting, for example `noteStats.alignment` with `left` (default) and `right`, so I can keep it on the right next to the language mode and line/column.\n\nRight-click > hide/show doesn't help here, it can only hide the item, not move it."
+  },
+  {
+    "title": "Only show the stats for Markdown and plain text files",
+    "labels": [],
+    "body": "The word count shows up for every file I open, including source code and JSON, where a word count means nothing.\n\nPlease add a setting with the list of languages the item appears for (default: `markdown` and `plaintext`), and hide the item for everything else.\n\nToday the only choice is the toggle command, which hides it everywhere."
   }
 ]
